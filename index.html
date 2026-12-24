@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17102B">
+<title>Hoot · a focus timer that hatches an owl</title>
+<meta name="description" content="Hoot is a focus timer that hatches an owl. Every study session feeds it, every skipped day makes it hungry.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Pixelify+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+
+  <header class="top">
+    <h1 class="brand"><span class="brand-mark" aria-hidden="true"></span>hoot</h1>
+    <div class="streak" id="streakPill" title="Days in a row with at least one session">
+      <span class="streak-num" id="streakNum">0</span><span class="streak-word">day streak</span>
+    </div>
+  </header>
+
+  <section class="stage" aria-label="Your owl">
+    <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+      <circle class="ring-track" cx="120" cy="120" r="112"/>
+      <circle class="ring-fill" id="ringFill" cx="120" cy="120" r="112"/>
+    </svg>
+    <canvas id="owl" width="256" height="256" aria-label="Pixel art owl"></canvas>
+    <div class="clock" aria-live="off">
+      <span id="timeText">25:00</span>
+    </div>
+  </section>
+
+  <p class="mood" id="moodLine">Finish a session and I hatch.</p>
+
+  <section class="controls" aria-label="Timer controls">
+    <div class="presets" role="group" aria-label="Session length">
+      <button type="button" class="preset" data-min="15">15 min</button>
+      <button type="button" class="preset is-on" data-min="25" aria-pressed="true">25 min</button>
+      <button type="button" class="preset" data-min="45">45 min</button>
+    </div>
+    <button type="button" class="go" id="goBtn">Start focus</button>
+    <button type="button" class="quit" id="quitBtn" hidden>Give up this session</button>
+  </section>
+
+  <section class="xp" aria-label="Progress">
+    <div class="xp-row">
+      <span class="xp-name" id="stageName">Egg</span>
+      <span class="xp-next" id="xpNext">25 xp to Hatchling</span>
+    </div>
+    <div class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xpBar">
+      <div class="xp-fill" id="xpFill"></div>
+    </div>
+    <dl class="stats">
+      <div><dt>Focused</dt><dd id="statMinutes">0 min</dd></div>
+      <div><dt>Sessions</dt><dd id="statSessions">0</dd></div>
+      <div><dt>Best streak</dt><dd id="statBest">0</dd></div>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <p>Saved on this device, no account. Works offline; add it to your home screen.</p>
+    <button type="button" class="linkish" id="resetBtn">Start over</button>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
