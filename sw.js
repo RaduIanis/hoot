@@ -7,7 +7,7 @@ const ASSETS = [
   "./logic.js",
   "./sprites.js",
   "./manifest.webmanifest",
-  "./icons/icon-192.png",
+  "./icons/icon.svg",
 ];
 
 self.addEventListener("install", (event) => {
